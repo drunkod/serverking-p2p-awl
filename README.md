@@ -341,3 +341,17 @@ live ServerKing tenant:
 
 The template keeps the infrastructure generic; the project-specific layer is
 just normal NixOS code.
+
+## SSH bootstrap for the Anywherelan test VM
+
+The VM was provisioned through the ServerKing API using the clean NixOS image
+and the infrastructure layout from `serverking-nixos-template`. This AWL
+repository was generated from that template and contains the service-specific
+deployment configuration.
+
+The first SSH login succeeded with the existing client authorization key,
+using an explicitly approved, VM-scoped `StrictHostKeyChecking=accept-new`
+connection and a separate, initially empty `known_hosts` file. This was
+trust on first use, not independent host identity attestation. Subsequent
+connections use `StrictHostKeyChecking=yes` with that saved host key.
+A changed key must be investigated, not silently replaced.
